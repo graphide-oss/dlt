@@ -51,8 +51,15 @@ jobs:
             post_install_commands: "uv run dbc install postgresql"
             needs_postgres: true
 
-          - display_name: duckdb, ducklake, and dummy
-            destinations: "[\"duckdb\", \"ducklake\", \"dummy\"]"
+          - display_name: duckdb
+            destinations: "[\"duckdb\"]"
+            filesystem_drivers: "[\"memory\", \"file\"]"
+            extras: "--group adbc --extra postgres --extra postgis --extra parquet --extra duckdb --extra cli --extra filesystem"
+            post_install_commands: "uv run dbc install postgresql"
+            needs_postgres: true
+
+          - display_name: ducklake and dummy
+            destinations: "[\"ducklake\", \"dummy\"]"
             filesystem_drivers: "[\"memory\", \"file\"]"
             extras: "--group adbc --extra postgres --extra postgis --extra parquet --extra duckdb --extra cli --extra filesystem"
             post_install_commands: "uv run dbc install postgresql"
@@ -74,8 +81,16 @@ jobs:
             post_install_commands: "uv run dbc install postgresql && uv pip install duckdb==2.0.0"
             needs_postgres: true
 
-          - display_name: duckdb, ducklake, and dummy duckdb2
-            destinations: "[\"duckdb\", \"ducklake\", \"dummy\"]"
+          - display_name: duckdb duckdb2
+            destinations: "[\"duckdb\"]"
+            filesystem_drivers: "[\"memory\", \"file\"]"
+            extras: "--group adbc --extra postgres --extra postgis --extra parquet --extra duckdb --extra ducklake --extra cli --extra filesystem"
+            no_ibis: true
+            post_install_commands: "uv run dbc install postgresql && uv pip install duckdb==2.0.0"
+            needs_postgres: true
+
+          - display_name: ducklake and dummy duckdb2
+            destinations: "[\"ducklake\", \"dummy\"]"
             filesystem_drivers: "[\"memory\", \"file\"]"
             extras: "--group adbc --extra postgres --extra postgis --extra parquet --extra duckdb --extra ducklake --extra cli --extra filesystem"
             no_ibis: true
@@ -102,6 +117,7 @@ jobs:
             
           # SQLAlchemy 1.4
           - display_name: sqlalchemy-1.4
+            pytest_xdist_n: 4
             destinations: "[\"sqlalchemy\"]"
             filesystem_drivers: "[\"memory\", \"file\"]"
             extras: "--extra sqlalchemy --extra filesystem --extra parquet --extra postgres --extra oracle --group adbc"
@@ -110,6 +126,7 @@ jobs:
 
           # SQLAlchemy 2.0 (same as above but with sqlalchemy 2.0)
           - display_name: sqlalchemy-2.0
+            pytest_xdist_n: 4
             destinations: "[\"sqlalchemy\"]"
             filesystem_drivers: "[\"memory\", \"file\"]"
             extras: "--extra sqlalchemy --extra filesystem --extra parquet --extra postgres --extra oracle --group adbc"
@@ -193,7 +210,15 @@ jobs:
         if: ${{ matrix.needs_ftp }}
         
       - name: Start dremio
-        run: docker compose -f "tests/load/dremio/docker-compose.yml" up -d && sleep 30
+        run: |
+          docker pull coollabsio/minio:RELEASE.2025-10-15T17-29-55Z
+          docker tag coollabsio/minio:RELEASE.2025-10-15T17-29-55Z minio/minio:latest
+          docker build -t minio/mc:latest - <<'DOCKERFILE'
+          FROM bitnamilegacy/minio-client:2025.7.21-debian-12-r3
+          USER root
+          RUN ln -sf "$(command -v mc || echo /opt/bitnami/minio-client/bin/mc)" /usr/bin/mc
+          DOCKERFILE
+          docker compose -f "tests/load/dremio/docker-compose.yml" up -d && sleep 30
         if: ${{ matrix.needs_dremio }}
 
       - run: |
