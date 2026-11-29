@@ -12,7 +12,7 @@ jobs:
     defaults:
       run:
         shell: bash
-    runs-on: graphide-linux-x64-16
+    runs-on: graphide-linux-x64-8
 
     steps:
 
@@ -51,6 +51,7 @@ jobs:
         run: make lint-emscripten
 
       - name: Check filesizes
+        if: github.event_name == 'pull_request'
         uses: ppremk/lfs-warning@v3.2
         with:
           filesizelimit: 50000

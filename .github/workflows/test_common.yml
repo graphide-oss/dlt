@@ -28,36 +28,36 @@ jobs:
         platform:
           # linux tests
           - label: linux-3.10
-            os: graphide-linux-x64-16
+            os: graphide-linux-x64-8
             python-version: "3.10"
             shell: bash
           - label: linux-3.11
-            os: graphide-linux-x64-16
+            os: graphide-linux-x64-8
             python-version: "3.11"
             shell: bash
           - label: linux-3.12
-            os: graphide-linux-x64-16
+            os: graphide-linux-x64-8
             python-version: "3.12"
             shell: bash
           - label: linux-3.13
-            os: graphide-linux-x64-16
+            os: graphide-linux-x64-8
             python-version: "3.13"
             shell: bash
           - label: linux-3.14
-            os: graphide-linux-x64-16
+            os: graphide-linux-x64-8
             python-version: "3.14"
             shell: bash
 
           # linux test with minimal dependencies
           - label: linux-lowest-direct-3.11
-            os: graphide-linux-x64-16
+            os: graphide-linux-x64-8
             python-version: "3.11"
             shell: bash
             uv_sync_args: '--resolution lowest-direct'
 
           # linux test with newest available allowed packages (will update lockfile, should not be committed if run locally)
           - label: linux-upgrade-3.11
-            os: graphide-linux-x64-16
+            os: graphide-linux-x64-8
             python-version: "3.11"
             shell: bash
             uv_sync_args: '--upgrade'
@@ -65,7 +65,7 @@ jobs:
     defaults:
       run:
         shell: ${{ matrix.platform.shell }}
-    runs-on: ${{ matrix.platform.os }}
+    runs-on: ${{ matrix.suite == 'sqlalchemy-2' && 'graphide-linux-x64-4' || matrix.platform.os }}
     env:
       # Prevent implicit resyncs by `uv run`; this is ignored by explicit `uv sync` commands.
       UV_NO_SYNC: "1"

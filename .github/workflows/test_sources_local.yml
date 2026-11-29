@@ -50,7 +50,7 @@ jobs:
     defaults:
       run:
         shell: bash
-    runs-on: graphide-linux-x64-16
+    runs-on: graphide-linux-x64-8
     env:
       # Prevent implicit resyncs by `uv run`; this is ignored by explicit `uv sync` commands.
       UV_NO_SYNC: "1"

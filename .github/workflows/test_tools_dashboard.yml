@@ -23,19 +23,19 @@ jobs:
 
           # linux tests
           - display_name: linux-3.10
-            os: graphide-linux-x64-16
+            os: graphide-linux-x64-8
             python-version: "3.10"
             shell: bash
           - display_name: linux-3.11
-            os: graphide-linux-x64-16
+            os: graphide-linux-x64-8
             python-version: "3.11"
             shell: bash
           - display_name: linux-3.12
-            os: graphide-linux-x64-16
+            os: graphide-linux-x64-8
             python-version: "3.12"
             shell: bash
           - display_name: linux-3.13
-            os: graphide-linux-x64-16
+            os: graphide-linux-x64-8
             python-version: "3.13"
             shell: bash
 

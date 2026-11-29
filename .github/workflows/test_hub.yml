@@ -19,19 +19,19 @@ jobs:
       matrix:
         include:
           - display_name: linux-3.10
-            os: graphide-linux-x64-8
+            os: graphide-linux-x64-4
             python-version: "3.10"
             dlthub_dep: ""
           - display_name: linux-3.11
-            os: graphide-linux-x64-8
+            os: graphide-linux-x64-4
             python-version: "3.11"
             dlthub_dep: ""
           - display_name: linux-3.12
-            os: graphide-linux-x64-8
+            os: graphide-linux-x64-4
             python-version: "3.12"
             dlthub_dep: ""
           - display_name: linux-3.13
-            os: graphide-linux-x64-8
+            os: graphide-linux-x64-4
             python-version: "3.13"
             dlthub_dep: ""
 

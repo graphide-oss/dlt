@@ -126,7 +126,7 @@ jobs:
     defaults:
       run:
         shell: bash
-    runs-on: graphide-linux-x64-16
+    runs-on: graphide-linux-x64-8
 
     # Service containers to run with `container-job`
     services:
