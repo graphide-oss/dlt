@@ -19,28 +19,20 @@ jobs:
       matrix:
         include:
           - display_name: linux-3.10
-            os: ubuntu-latest
+            os: graphide-linux-x64-8
             python-version: "3.10"
             dlthub_dep: ""
           - display_name: linux-3.11
-            os: ubuntu-latest
+            os: graphide-linux-x64-8
             python-version: "3.11"
             dlthub_dep: ""
           - display_name: linux-3.12
-            os: ubuntu-latest
+            os: graphide-linux-x64-8
             python-version: "3.12"
             dlthub_dep: ""
           - display_name: linux-3.13
-            os: ubuntu-latest
+            os: graphide-linux-x64-8
             python-version: "3.13"
-            dlthub_dep: ""
-          - display_name: macos-3.11
-            os: macos-latest
-            python-version: "3.11"
-            dlthub_dep: ""
-          - display_name: windows-3.11
-            os: windows-latest
-            python-version: "3.11"
             dlthub_dep: ""
 
     defaults:
@@ -75,7 +67,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo ACCEPT_EULA=Y apt-get install --yes msodbcsql18
-        if: matrix.os == 'ubuntu-latest'
+        if: runner.os == 'Linux'
 
       - name: Install dlthub
         if: matrix.dlthub_dep != ''
@@ -101,12 +93,12 @@ jobs:
 
       - name: Check hub extras version requirements
         run: uv run python tools/check_hub_extras.py
-        if: ${{ matrix.python-version == '3.11' && matrix.os == 'ubuntu-latest' }}
+        if: ${{ matrix.python-version == '3.11' && runner.os == 'Linux' }}
 
   matrix_job_required_check:
     name: hub-check
     needs: run_hub_features
-    runs-on: ubuntu-latest
+    runs-on: graphide-linux-x64-4
     if: always()
     steps:
       - name: Check matrix job results
